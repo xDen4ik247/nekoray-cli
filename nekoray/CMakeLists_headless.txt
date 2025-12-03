@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Find Qt components (Core and Network for headless, HttpServer for web API)
-find_package(Qt6 REQUIRED COMPONENTS Core Network HttpServer)
+find_package(Qt6 REQUIRED COMPONENTS Core Network)
 
 # Include directories from original project
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
@@ -83,12 +83,6 @@ set(CORE_SOURCES
     3rdparty/qv2ray/v3/components/GeositeReader/picoproto.cpp
 )
 
-# Web API sources
-set(WEB_SOURCES
-    web/WebApiServer.hpp
-    web/WebApiServer.cpp
-)
-
 # Create core service library
 add_library(nekoray_core_service STATIC ${CORE_SOURCES})
 target_link_libraries(nekoray_core_service 
@@ -116,13 +110,6 @@ target_link_libraries(nekoray-cli
 
 target_compile_definitions(nekoray-cli PRIVATE
     NKR_HEADLESS_MODE
-)
-
-# Daemon executable with web interface
-add_executable(nekoray-daemon
-    daemon/main_daemon.cpp
-    ${CORE_SOURCES}
-    ${WEB_SOURCES}
 )
 
 target_link_libraries(nekoray-daemon

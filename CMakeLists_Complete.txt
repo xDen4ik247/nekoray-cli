@@ -62,24 +62,11 @@ add_executable(nekoray-cli-complete
     nekoray/cli/main_cli.cpp
 )
 
-# Web 版本  
-add_executable(nekoray-web-complete
-    ${CORE_SOURCES}
-    nekoray/web/SimpleWebServer.cpp
-    nekoray/web/main_web.cpp
-)
-
 # 链接库
 target_link_libraries(nekoray-cli-complete Qt5::Core Qt5::Network)
-target_link_libraries(nekoray-web-complete Qt5::Core Qt5::Network)
 
 # 包含目录
 target_include_directories(nekoray-cli-complete PRIVATE 
-    nekoray 
-    nekoray/3rdparty
-    nekoray/3rdparty/qv2ray
-)
-target_include_directories(nekoray-web-complete PRIVATE 
     nekoray 
     nekoray/3rdparty
     nekoray/3rdparty/qv2ray
@@ -93,22 +80,10 @@ set_target_properties(nekoray-cli-complete PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
 
-set_target_properties(nekoray-web-complete PROPERTIES
-    CXX_STANDARD 17
-    CXX_STANDARD_REQUIRED ON
-    AUTOMOC ON
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
-)
-
 # 编译定义
 target_compile_definitions(nekoray-cli-complete PRIVATE
     NKR_HEADLESS=1
     NKR_CLI=1
-)
-
-target_compile_definitions(nekoray-web-complete PRIVATE
-    NKR_HEADLESS=1
-    NKR_WEB=1
 )
 
 message(STATUS "Building Complete NekoRay CLI with all components")

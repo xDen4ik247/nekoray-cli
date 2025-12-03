@@ -39,24 +39,11 @@ add_executable(nekoray-cli-headless
     nekoray/cli/main_cli_headless.cpp
 )
 
-# Web 版本  
-add_executable(nekoray-web-headless
-    ${HEADLESS_CORE_SOURCES}
-    nekoray/web/SimpleWebServer.cpp
-    nekoray/web/main_web.cpp
-)
-
 # 链接库
 target_link_libraries(nekoray-cli-headless Qt5::Core Qt5::Network)
-target_link_libraries(nekoray-web-headless Qt5::Core Qt5::Network)
 
 # 包含目录
 target_include_directories(nekoray-cli-headless PRIVATE 
-    nekoray 
-    nekoray/3rdparty
-    ${CMAKE_CURRENT_SOURCE_DIR}
-)
-target_include_directories(nekoray-web-headless PRIVATE 
     nekoray 
     nekoray/3rdparty
     ${CMAKE_CURRENT_SOURCE_DIR}
@@ -70,13 +57,6 @@ set_target_properties(nekoray-cli-headless PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
 
-set_target_properties(nekoray-web-headless PROPERTIES
-    CXX_STANDARD 17
-    CXX_STANDARD_REQUIRED ON
-    AUTOMOC ON
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
-)
-
 # 编译定义
 target_compile_definitions(nekoray-cli-headless PRIVATE
     NKR_HEADLESS=1
@@ -84,14 +64,8 @@ target_compile_definitions(nekoray-cli-headless PRIVATE
     QT_NO_KEYWORDS
 )
 
-target_compile_definitions(nekoray-web-headless PRIVATE
-    NKR_HEADLESS=1
-    NKR_WEB=1
-    QT_NO_KEYWORDS
-)
-
 # 安装规则
-install(TARGETS nekoray-cli-headless nekoray-web-headless
+install(TARGETS nekoray-cli-headless
     RUNTIME DESTINATION bin
     COMPONENT Runtime
 )

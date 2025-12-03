@@ -27,24 +27,11 @@ add_executable(nekoray-cli-minimal
     nekoray/cli/main_cli.cpp
 )
 
-# Web 版本 (最小版本)
-add_executable(nekoray-web-minimal
-    ${MINIMAL_CORE_SOURCES}
-    nekoray/web/SimpleWebServer.cpp
-    nekoray/web/main_web.cpp
-)
-
 # 链接库
 target_link_libraries(nekoray-cli-minimal Qt5::Core Qt5::Network)
-target_link_libraries(nekoray-web-minimal Qt5::Core Qt5::Network)
 
 # 包含目录
 target_include_directories(nekoray-cli-minimal PRIVATE 
-    nekoray 
-    nekoray/3rdparty
-    ${CMAKE_CURRENT_SOURCE_DIR}
-)
-target_include_directories(nekoray-web-minimal PRIVATE 
     nekoray 
     nekoray/3rdparty
     ${CMAKE_CURRENT_SOURCE_DIR}
@@ -58,26 +45,14 @@ set_target_properties(nekoray-cli-minimal PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
 
-set_target_properties(nekoray-web-minimal PROPERTIES
-    CXX_STANDARD 17
-    CXX_STANDARD_REQUIRED ON
-    AUTOMOC ON
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
-)
-
 # 编译定义
 target_compile_definitions(nekoray-cli-minimal PRIVATE
     NKR_MINIMAL=1
     NKR_CLI=1
 )
 
-target_compile_definitions(nekoray-web-minimal PRIVATE
-    NKR_MINIMAL=1
-    NKR_WEB=1
-)
-
 # 安装规则
-install(TARGETS nekoray-cli-minimal nekoray-web-minimal
+install(TARGETS nekoray-cli-minimal
     RUNTIME DESTINATION bin
     COMPONENT Runtime
 )

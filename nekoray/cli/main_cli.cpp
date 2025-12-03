@@ -25,8 +25,6 @@ public:
         // Define options (avoid conflicts with built-in -h and -v)
         QCommandLineOption configDirOption({"c", "config"}, 
             "Configuration directory", "directory");
-        QCommandLineOption daemonOption({"d", "daemon"}, 
-            "Run as daemon (background service)");
         QCommandLineOption verboseOption("verbose", 
             "Enable verbose logging");
         QCommandLineOption tunOption({"t", "tun"}, 
@@ -41,7 +39,6 @@ public:
             "Web API server port (default: 8080)", "port", "8080");
 
         parser.addOption(configDirOption);
-        parser.addOption(daemonOption);
         parser.addOption(verboseOption);
         parser.addOption(tunOption);
         parser.addOption(dryRunOption);
@@ -57,7 +54,6 @@ public:
             "  restart <profile_id> - Restart proxy with profile\n"
             "  status              - Show proxy status\n"
             "  list                - List available profiles\n"
-            "  daemon              - Start daemon mode with web API\n"
             "  tun-start           - Start TUN mode\n"
             "  tun-stop            - Stop TUN mode\n"
             "  import <url/file>   - Import profile from URL or file\n"
@@ -114,10 +110,6 @@ public:
             return handleStatus();
         } else if (command == "list") {
             return handleList();
-        } else if (command == "daemon") {
-            bool enableTun = parser.isSet(tunOption);
-            int webPort = parser.value(portOption).toInt();
-            return handleDaemon(enableTun, webPort);
         } else if (command == "tun-start") {
             return handleTunStart();
         } else if (command == "tun-stop") {
@@ -262,21 +254,6 @@ private:
         return 0;
     }
 
-    int handleDaemon(bool enableTun, int webPort) {
-        Q_UNUSED(enableTun)
-        Q_UNUSED(webPort)
-        
-        QTextStream out(stdout);
-        out << "Starting daemon mode..." << Qt::endl;
-        out << "Web API will be available on port " << webPort << Qt::endl;
-        
-        // TODO: Start web server
-        
-        // Keep the application running
-        QCoreApplication::exec();
-        return 0;
-    }
-
     int handleTunStart() {
         // Safety check for TUN mode
         if (m_enableSafety && !m_force) {
@@ -370,11 +347,6 @@ int main(int argc, char *argv[]) {
 
     CliApplication cliApp;
     int result = cliApp.run(app.arguments());
-    
-    if (result == 0 && app.arguments().contains("daemon")) {
-        // If daemon mode, keep running
-        return app.exec();
-    }
     
     return result;
 }
